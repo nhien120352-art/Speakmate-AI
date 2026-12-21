@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1769aa">
+  <title>SpeakMate AI — English Speaking Coach</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">S</span><span>SpeakMate <b>AI</b></span></a>
+    <span class="top-note">Your personal English speaking coach</span>
+  </header>
+
+  <main class="shell">
+    <section id="homeView">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">PRACTICE · IMPROVE · SPEAK WITH CONFIDENCE</span>
+          <h1>Speak English.<br><em>Build confidence.</em></h1>
+          <p>Luyện nói tiếng Anh từng bước với AI. Trả lời, nhận góp ý bằng tiếng Việt và tiến bộ sau mỗi buổi học.</p>
+          <button id="startBtn" class="primary">Bắt đầu luyện tập <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="speech-card"><span class="mini-label">AI SPEAKING COACH</span><div class="wave">▂ ▅ ▃ ▇ ▄ ▆ ▂</div><strong>Let's talk!</strong><small>One question at a time.</small></div>
+          <div class="float-pill">✦ Friendly feedback</div>
+        </div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h2>Học theo cách của bạn</h2></div><span class="saved-chip">● Tiến trình lưu trên thiết bị</span></div>
+      <div class="stats-grid">
+        <article class="stat"><span>Buổi luyện tập</span><strong id="sessionCount">0</strong><small>Đã hoàn thành</small></article>
+        <article class="stat"><span>Câu đã trả lời</span><strong id="answerCount">0</strong><small>Tổng số câu</small></article>
+        <article class="stat"><span>Điểm trung bình</span><strong id="averageScore">—</strong><small>Thang điểm 10</small></article>
+      </div>
+      <div class="privacy-note">🔒 Bản MVP lưu thống kê học tập trong trình duyệt của bạn. Không lưu tệp ghi âm.</div>
+    </section>
+
+    <section id="setupView" class="hidden">
+      <button class="back-link" data-back>← Trang chủ</button>
+      <span class="eyebrow">LET'S GET STARTED</span><h1 class="page-title">Chọn buổi luyện tập</h1>
+      <div class="setup-grid">
+        <div class="panel">
+          <h3>1. Chọn trình độ</h3>
+          <div class="level-options">
+            <button class="level-card selected" data-level="Beginner"><b>Beginner</b><span>Người mới bắt đầu</span><small>Câu ngắn, từ vựng cơ bản</small></button>
+            <button class="level-card" data-level="Basic"><b>Basic</b><span>Trình độ cơ bản</span><small>Câu dài hơn, phản xạ mở rộng</small></button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>2. Chọn chủ đề</h3>
+          <div id="topicOptions" class="topic-options"></div>
+        </div>
+      </div>
+      <button id="beginSessionBtn" class="primary" disabled>Bắt đầu buổi học →</button>
+    </section>
+
+    <section id="practiceView" class="hidden">
+      <div class="practice-head"><button class="back-link" id="exitPractice">← Thoát buổi học</button><span id="practiceMeta" class="saved-chip"></span></div>
+      <div class="practice-layout">
+        <div class="conversation-panel panel">
+          <div class="coach-heading"><div class="avatar">✦</div><div><b>SpeakMate Coach</b><small>AI English tutor · Friendly mode</small></div><span class="online-dot"></span></div>
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+          <div class="composer">
+            <textarea id="answerInput" rows="2" placeholder="Type your answer in English..."></textarea>
+            <div class="composer-actions">
+              <button id="micBtn" class="icon-button" title="Nhận diện giọng nói">🎙 <span>Micro</span></button>
+              <span id="micStatus" class="mic-status">Bạn có thể nhập hoặc nói câu trả lời.</span>
+              <button id="sendBtn" class="primary send-btn">Gửi câu trả lời</button>
+            </div>
+          </div>
+        </div>
+        <aside class="help-panel panel">
+          <span class="eyebrow">NEED SOME HELP?</span><h3>Phao cứu sinh</h3>
+          <p>Không biết bắt đầu từ đâu? Nhận một gợi ý nhỏ trước khi xem câu mẫu.</p>
+          <button id="hintBtn" class="secondary">✦ Gợi ý trả lời</button>
+          <div id="hintBox" class="hint-box hidden"></div>
+          <div class="divider"></div>
+          <span class="eyebrow">SPEAK & LISTEN</span>
+          <h3>Luyện nghe</h3><p>Nghe AI đọc câu hỏi bằng tiếng Anh.</p>
+          <button id="repeatBtn" class="secondary">🔊 Nghe lại câu hỏi</button>
+          <div class="divider"></div>
+          <div class="mini-progress"><span>Tiến trình buổi học</span><b id="questionProgress">0 câu trả lời</b></div>
+          <div class="progress-track"><div id="progressFill"></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="hidden">
+      <span class="eyebrow">SESSION COMPLETED</span><h1 class="page-title">Bạn đã hoàn thành buổi học! 🎉</h1>
+      <div class="result-card panel">
+        <div class="result-score"><strong id="finalScore">0.0</strong><span>/ 10 điểm trung bình</span></div>
+        <div class="result-stats"><div><b id="finalAnswers">0</b><span>Câu trả lời</span></div><div><b id="finalTopic">—</b><span>Chủ đề</span></div><div><b id="finalLevel">—</b><span>Trình độ</span></div></div>
+      </div>
+      <div class="panel next-step"><h3>Gợi ý cho buổi tiếp theo</h3><p id="nextTip">Hãy luyện tập đều đặn 10 phút mỗi ngày.</p></div>
+      <button id="homeBtn" class="primary">Về trang chủ</button>
+    </section>
+    <footer>SpeakMate AI · A student-built learning prototype · 2026</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
